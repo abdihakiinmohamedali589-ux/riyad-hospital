@@ -100,11 +100,11 @@ class RiyaadHandler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-
 if __name__ == "__main__":
     prepare_database_file()
     os.chdir(ROOT)
-    server = ThreadingHTTPServer(("127.0.0.1", 8000), RiyaadHandler)
-    print("Riyaad Hospital site running at http://127.0.0.1:8000")
+    port = int(os.environ.get("PORT", 8000))
+    server = ThreadingHTTPServer(("0.0.0.0", port), RiyaadHandler)
+    print(f"Riyaad Hospital site running on port {port}")
     print(f"SQLite database: {DB_PATH}")
     server.serve_forever()
